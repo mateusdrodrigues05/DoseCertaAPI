@@ -12,4 +12,5 @@ class Pack extends Model
     protected $fillable = ['nome', 'descricao', 'max_pratos', 'preco', 'ativo'];
 
     protected $casts = ['preco' => 'decimal:2', 'ativo' => 'boolean'];
+
 }
