@@ -20,3 +20,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', [AuthController::class, 'user']);
 });
+
+Route::get('/debug-token', function (\Illuminate\Http\Request $request) {
+    return response()->json([
+        'token_received' => $request->bearerToken() !== null,
+        'token_valid' => $request->bearerToken() !== null
+            && \Laravel\Sanctum\PersonalAccessToken::findToken($request->bearerToken()) !== null,
+    ]);
+});
